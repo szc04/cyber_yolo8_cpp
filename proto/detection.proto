@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package cyber_yolo8;
+
+message BBox {
+  float x1 = 1;
+  float y1 = 2;
+  float x2 = 3;
+  float y2 = 4;
+  string label = 5;
+  float confidence = 6;
+}
+
+message Detection {
+  bytes image_data = 1;
+  repeated BBox boxes = 2;
+  int64 timestamp = 3;
+}

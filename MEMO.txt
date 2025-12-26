@@ -1,0 +1,22 @@
+
+cd ~/cyber_yolo8_cpp/proto
+protoc --cpp_out=. detection.proto
+
+cd ~/apollo
+./apollo.sh build //cyber_yolo8_cpp:all
+
+
+# 终端1
+cd ~/apollo
+source cyber/setup.bash
+./bazel-bin/modules/cyber_yolo8_cpp/camera_node
+
+# 终端 2
+cd ~/apollo
+source cyber/setup.bash
+./bazel-bin/modules/cyber_yolo8_cpp/detect_node
+
+# 终端 3
+cd ~/apollo
+source cyber/setup.bash
+./bazel-bin/modules/cyber_yolo8_cpp/display_node
